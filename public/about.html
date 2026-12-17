@@ -44,15 +44,29 @@
         <a href="/#work">Work</a>
         <a href="/#process">Process</a>
         <a href="/#stack">Stack</a>
+        <a href="/about" aria-current="page">About</a>
         <a href="/#contact" class="nav-cta">Start a project</a>
       </nav>
+
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="/#ai">AI</a>
+      <a href="/#services">Services</a>
+      <a href="/#work">Work</a>
+      <a href="/#process">Process</a>
+      <a href="/#stack">Stack</a>
+      <a href="/about" aria-current="page">About</a>
+      <a href="/#contact" class="nav-cta">Start a project</a>
     </div>
   </header>
 
   <main id="main">
     <section class="section">
-      <div class="container why-inner">
-        <div class="why-copy">
+      <div class="container">
+        <div class="why-copy" style="max-width: 760px;">
           <p class="eyebrow">About</p>
           <h1>Zekini CC — a Laravel app development studio</h1>
           <p class="section-sub">
@@ -89,9 +103,11 @@
       </nav>
     </div>
     <div class="container footer-bottom">
-      <p>&copy; 2026 Zekini CC. All rights reserved.</p>
+      <p>&copy; <span id="year">2026</span> Zekini CC. All rights reserved.</p>
       <p>Made with Laravel &amp; care.</p>
     </div>
   </footer>
+
+  <script src="/js/main.js"></script>
 </body>
 </html>

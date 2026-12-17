@@ -62,7 +62,8 @@ rather than in the Cloudflare dashboard, so the behaviour is readable here.
 ### Adding a public page
 
 A new page goes in `public/sitemap.xml`, `public/llms.txt` and `public/llms-full.txt` in the same
-change, with its own title, description, absolute canonical and Open Graph and Twitter tags.
+change, and `public/404.html`'s list of pages is updated. When the work list on the home page
+changes, `public/llms-full.txt` changes with it. Each page has its own title, description, absolute canonical and Open Graph and Twitter tags.
 Fleet QA's `site` pass (SE-04, SE-06, SE-07) fails when any of them is missing.
 
 ## Contact
