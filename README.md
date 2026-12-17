@@ -11,10 +11,15 @@ Static site — plain HTML, CSS and vanilla JS. No build step required.
 zekini.co.za/
 ├── public/               # deployed static assets
 │   ├── index.html        # single-page marketing site
+│   ├── about.html        # /about: who the studio is (served without the extension)
 │   ├── 404.html          # served for any unknown path
+│   ├── _headers          # response headers: framing refused, nosniff, referrer policy
 │   ├── favicon.ico       # for clients that ignore the SVG icon
+│   ├── llms.txt          # machine-readable summary and page list
+│   ├── llms-full.txt     # the same with page text
 │   ├── robots.txt        # crawler rules
-│   ├── sitemap.xml       # the one page
+│   ├── site.webmanifest  # web app manifest (192 and 512 icons)
+│   ├── sitemap.xml       # every public page: / and /about
 │   ├── css/styles.css    # styles
 │   ├── js/main.js        # nav + scroll interactions
 │   └── assets/           # favicon and images
@@ -53,6 +58,12 @@ every unknown path returned **200** with the whole homepage — a soft 404, whic
 gives a crawler infinitely many URLs serving identical content and makes a
 broken inbound link look like it works. Keep it declared in `wrangler.jsonc`
 rather than in the Cloudflare dashboard, so the behaviour is readable here.
+
+### Adding a public page
+
+A new page goes in `public/sitemap.xml`, `public/llms.txt` and `public/llms-full.txt` in the same
+change, with its own title, description, absolute canonical and Open Graph and Twitter tags.
+Fleet QA's `site` pass (SE-04, SE-06, SE-07) fails when any of them is missing.
 
 ## Contact
 

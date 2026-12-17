@@ -1,0 +1,12 @@
+# Zekini CC
+
+> Zekini CC builds AI-native web applications with Laravel — copilots, RAG chatbots, LLM agents, semantic search and automation baked in. From MVP to production.
+
+Zekini CC is a Laravel application development studio. Made in South Africa. Contact is by WhatsApp: https://wa.me/27762799254
+
+## Pages
+- [Home](https://zekini.co.za/): AI features, services, selected work, process and stack.
+- [About](https://zekini.co.za/about): Who Zekini CC is, what the studio builds and how to reach it.
+
+## Optional
+- [Full text](https://zekini.co.za/llms-full.txt): The same pages with their body text.
