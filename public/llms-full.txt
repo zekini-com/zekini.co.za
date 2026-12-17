@@ -1,0 +1,23 @@
+# Zekini CC
+
+> Zekini CC builds AI-native web applications with Laravel — copilots, RAG chatbots, LLM agents, semantic search and automation baked in. From MVP to production.
+
+Zekini CC is a Laravel application development studio. Made in South Africa. Contact is by WhatsApp: https://wa.me/27762799254
+
+## Home (https://zekini.co.za/)
+
+Laravel apps with AI in their bones. Zekini CC builds production-grade web applications on Laravel, then wires in copilots, chatbots grounded in your data, autonomous agents, semantic search and workflow automation.
+
+AI features: copilots and assistants, RAG chatbots, semantic search (pgvector embeddings), autonomous agents, document intelligence, generative features, predictive scoring, voice and multimodal, guardrails and evals. Claude is the default model, and the studio stays model-flexible (OpenAI, Gemini, open-source).
+
+Services: AI-native web apps, Claude and LLM integration, AI MVP and product build, maintenance and support, deployment and DevOps, rescue and refactor.
+
+Process: discover, design, build, ship and support.
+
+Stack: Laravel, PHP 8, Livewire, React, Inertia, Tailwind CSS, PostgreSQL, MySQL, MariaDB, pgvector, Redis, Docker, REST APIs, Pest, Playwright, Mago, CI/CD, queues.
+
+Selected work: Kadro (https://kadro.co.za), Loupe (https://loupe.co.za), Fleet Mail (https://mailer.zekini.co.za), Content Guard (https://contentguard.zekini.co.za), Fleet Charts (https://charts.zekini.co.za). Client work under NDA is shown without names.
+
+## About (https://zekini.co.za/about)
+
+Zekini CC is a small South African software studio. It designs and builds Laravel applications with AI features, and it ships and supports them. You work directly with the people writing your code. Start a project by sending a WhatsApp message: https://wa.me/27762799254
