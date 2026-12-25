@@ -13,6 +13,7 @@ zekini.co.za/
 │   ├── index.html        # single-page marketing site
 │   ├── about.html        # /about: who the studio is (served without the extension)
 │   ├── 404.html          # served for any unknown path
+│   ├── _routes.json      # paths the Pages Function runs on
 │   ├── _headers          # response headers: framing refused, nosniff, referrer policy
 │   ├── favicon.ico       # for clients that ignore the SVG icon
 │   ├── llms.txt          # machine-readable summary and page list
@@ -23,7 +24,9 @@ zekini.co.za/
 │   ├── css/styles.css    # styles
 │   ├── js/main.js        # nav + scroll interactions
 │   └── assets/           # favicon and images
-└── wrangler.jsonc        # Cloudflare Workers static-assets config
+├── functions/_middleware.js  # Pages Function: adds the Pulse analytics tag to every page
+├── tests/                # node --test tests/pulse.test.mjs
+└── wrangler.jsonc        # Workers static-assets config (not what serves production)
 ```
 
 ## Local preview
@@ -36,19 +39,18 @@ php -S localhost:8000 -t public
 
 Then visit http://localhost:8000
 
-## Deploying to Cloudflare Workers
+## Deploying
 
-The site deploys as a Cloudflare Workers static-assets project. `wrangler.jsonc`
-points the `assets.directory` at `public/`, so no build step is needed.
+Production is the Cloudflare **Pages** project `zekini-co-za` (output directory `public`, no build
+command). A push to `main` deploys it; any other branch gets a preview.
 
-In the Cloudflare Workers & Pages build settings for this repo:
+### Analytics (Pulse)
 
-- **Build command:** _None_
-- **Deploy command:** `npx wrangler deploy`
-- **Root directory:** `/`
-
-`wrangler deploy` reads `wrangler.jsonc` and uploads everything under `public/`.
-Deploy locally the same way with `npx wrangler deploy`.
+`functions/_middleware.js` adds the Pulse browser SDK to every HTML page, per the fleet standard
+(`docs/pulse-telemetry.md` in zekini-com/standards). It reads two variables set on the Pages project's
+**production** environment only: `PULSE_API_BASE` and `PULSE_WRITE_KEY` (a secret, never committed).
+Without them no tag is added, so previews and local copies send nothing. `public/_routes.json` keeps
+the function off `/assets`, `/css` and `/js`.
 
 ### Unknown paths
 
