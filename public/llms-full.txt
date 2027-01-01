@@ -21,3 +21,7 @@ Selected work: Kadro (https://kadro.co.za), Loupe (https://loupe.co.za), Fleet M
 ## About (https://zekini.co.za/about)
 
 Zekini CC is a small South African software studio. It designs and builds Laravel applications with AI features, and it ships and supports them. You work directly with the people writing your code. Start a project by sending a WhatsApp message: https://wa.me/27762799254
+
+## Privacy (https://zekini.co.za/privacy)
+
+Zekini CC is the responsible party under POPIA. The site counts visits with Pulse, which sets the cookie pulse_visitor_id for a year and records pages opened, clicks (not their text), errors, referrer, browser, device, IP address and approximate location. Visits are deleted 365 days after the last one. Pulse does not load for visitors from the EEA, the United Kingdom or Switzerland, from an unknown country, or whose browser sends Global Privacy Control. The page has a "Do not count my visits" button.
