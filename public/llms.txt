@@ -7,6 +7,7 @@ Zekini CC is a Laravel application development studio. Made in South Africa. Con
 ## Pages
 - [Home](https://zekini.co.za/): AI features, services, selected work, process and stack.
 - [About](https://zekini.co.za/about): Who Zekini CC is, what the studio builds and how to reach it.
+- [Privacy](https://zekini.co.za/privacy): What the site collects about visitors, how long it is kept, and how to opt out.
 
 ## Optional
 - [Full text](https://zekini.co.za/llms-full.txt): The same pages with their body text.

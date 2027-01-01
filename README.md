@@ -12,6 +12,7 @@ zekini.co.za/
 ├── public/               # deployed static assets
 │   ├── index.html        # single-page marketing site
 │   ├── about.html        # /about: who the studio is (served without the extension)
+│   ├── privacy.html      # /privacy: the privacy policy, with the Pulse opt-out button
 │   ├── 404.html          # served for any unknown path
 │   ├── _routes.json      # paths the Pages Function runs on
 │   ├── _headers          # response headers: framing refused, nosniff, referrer policy
@@ -20,12 +21,13 @@ zekini.co.za/
 │   ├── llms-full.txt     # the same with page text
 │   ├── robots.txt        # crawler rules
 │   ├── site.webmanifest  # web app manifest (192 and 512 icons)
-│   ├── sitemap.xml       # every public page: / and /about
+│   ├── sitemap.xml       # every public page: /, /about and /privacy
 │   ├── css/styles.css    # styles
 │   ├── js/main.js        # nav + scroll interactions
+│   ├── js/opt-out.js     # the opt-out button on /privacy
 │   └── assets/           # favicon and images
-├── functions/_middleware.js  # Pages Function: adds the Pulse analytics tag to every page
-├── tests/                # node --test tests/pulse.test.mjs
+├── functions/_middleware.js  # Pages Function: adds the Pulse analytics tag for the visitors it may count
+├── tests/                # node --test tests/pulse.test.mjs (Node 22 or later)
 └── wrangler.jsonc        # Workers static-assets config (not what serves production)
 ```
 
@@ -46,11 +48,16 @@ command). A push to `main` deploys it; any other branch gets a preview.
 
 ### Analytics (Pulse)
 
-`functions/_middleware.js` adds the Pulse browser SDK to every HTML page, per the fleet standard
+`functions/_middleware.js` adds the Pulse browser SDK to the HTML pages, per the fleet standard
 (`docs/pulse-telemetry.md` in zekini-com/standards). It reads two variables set on the Pages project's
 **production** environment only: `PULSE_API_BASE` and `PULSE_WRITE_KEY` (a secret, never committed).
 Without them no tag is added, so previews and local copies send nothing. `public/_routes.json` keeps
 the function off `/assets`, `/css` and `/js`.
+
+Not every visitor gets the tag (§3a of that standard): none for the EEA, the UK with Gibraltar and the
+Crown dependencies, Switzerland, an unknown country, `Sec-GPC: 1`, or the cookie `pulse_opt_out=1` that the
+button on `/privacy` sets. So no HTML page may be cached for everyone. `public/privacy.html` promises
+this rule and the 365 days Pulse keeps a visit: change the policy, with a new version, before either changes.
 
 ### Unknown paths
 

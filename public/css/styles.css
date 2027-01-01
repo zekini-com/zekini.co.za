@@ -421,6 +421,16 @@ img { max-width: 100%; display: block; }
 }
 .footer-bottom p { margin: 0; }
 
+/* ===== Legal text ===== */
+.legal { max-width: 808px; color: var(--muted); }
+.legal h1, .legal h2, .legal strong { color: var(--text); }
+.legal h1 { margin-bottom: 18px; }
+.legal h2 { font-size: 1.35rem; margin: 40px 0 14px; }
+.legal p:not(.eyebrow) { margin-bottom: 14px; }
+.legal ul { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 10px; }
+.legal a:not(.btn) { color: var(--brand); text-decoration: underline; }
+.legal code { overflow-wrap: anywhere; }
+
 /* ===== Reveal animation ===== */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
